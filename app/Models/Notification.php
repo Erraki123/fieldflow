@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Notification extends Model
+{
+    protected $fillable = [
+        'user_id', 'titre', 'message', 'type', 'lu', 'intervention_id'
+    ];
+
+    protected $casts = [
+        'lu' => 'boolean',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function intervention()
+    {
+        return $this->belongsTo(Intervention::class);
+    }
+}
